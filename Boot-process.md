@@ -1,4 +1,3 @@
-# Boot process
 1. Client gets network parameters over DHCP. Parameters include TFTP server name and path to pxelinux.0
 1. pxelinux.0 is loaded
 1. Download PXELINUX configs. First is tries to boot device-specific config, named by it's MAC-address, then falls back to pxelinux.cfg. Check [PXELINUX documentation](http://www.syslinux.org/wiki/index.php/PXELINUX)
