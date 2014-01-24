@@ -12,6 +12,8 @@ Scripts for creating custom OS for thin clients, based on Ubuntu/Debian. Client 
 
 [[Workflow]]
 
-[[Building image]]
+[[Install]]
 
-[[Installing]]
+[[Configure]]
+
+[[Build custom image]]
