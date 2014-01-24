@@ -12,10 +12,10 @@ Notice, this is build kit, not ready-to-use solution.
 
 # Documentation
 
-[[Boot-process]]
-
-[[Install]]
+[[Build custom image]]
 
 [[Configure]]
 
-[[Build custom image]]
+[[Install]]
+
+[[Boot-process]]
