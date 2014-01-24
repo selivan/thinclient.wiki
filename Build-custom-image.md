@@ -1,7 +1,9 @@
 # Virtual machine for creating build
 
-Create virtual machine with same version of Ubuntu or Debian, that you plan to use in thinclient. Install squashfs-tools, bzip2, cpio
-
+Create virtual machine with same version of Ubuntu or Debian, that you plan to use in thinclient. Install necessary packages:
+```bash
+apt-get install squashfs-tools bzip2 cpio
+````
 # Creating initial directory setup
 
 * Create root filesystem image with [debootstrap](https://wiki.debian.org/Debootstrap) in src/rootfs.<variant>
