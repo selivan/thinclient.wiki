@@ -12,7 +12,7 @@ Notice, this is build kit, not ready-to-use solution.
 
 # Documentation
 
-[[Workflow]]
+[[Boot-process]]
 
 [[Install]]
 
