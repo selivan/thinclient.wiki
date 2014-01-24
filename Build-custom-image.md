@@ -2,7 +2,7 @@
 
 Create virtual machine with same version of Ubuntu or Debian, that you plan to use in thinclient. Install necessary packages:
 ```bash
-apt-get install squashfs-tools bzip2 cpio
+apt-get install squashfs-tools bzip2 cpio aufs-tools
 ````
 # Creating initial directory setup
 
@@ -44,3 +44,39 @@ apt-get install squashfs-tools bzip2 cpio
 * extract-initrd.sh - extracts build/initrd.img to src/initrd
 * extract-overlays.sh - extracrs all build/overlays/<dir>.tar.gz to src/overlays/<dir>
 * release.sh <name> - copies all files from build to release/<name>
+
+# Kernel
+
+Use kernel image from installed in chroot `linux-image-<version>` package. Copy it from `src/rootfs.<branch>/boot` to `build` and rename to `vmlinuz`.
+
+# Initial RAM disk
+
+You can create it from chroot with  command `update-initramfs -u`. Then you should copy it from `src/rootfs.<branch>/boot` to `build`. Configuration is stored in `src/rootfs.<branch>/etc/initramfs-tools`.
+
+## Configs
+
+* `initramfs.conf` - settings for `mkinitramfs`
+* `update-initramfs.conf` - settings for `update-initramfs`
+
+## Hooks
+
+* `zz_custom` - includes in initrd image necessary binaries and libraries.
+
+## Scripts
+
+* `ram` - All magic is hidden here. Initilizes network, downloads rootsfs, initrd and overlays, mounts them all in proper order.
+
+## Workflow
+
+All files are downloades to /tmp in RAM. Then tmpfs is mountes to /AUFS. For each file:
+ * catalogs in "${rootmnt}"/AUFS/<dir> and /tmp/AUFS/<dir> are created
+ * it's mounted(for images) or unpacked(for archives) in /tmp/AUFS/<dir>
+ * it's added as overlay to rootfs with [AUFS](http://aufs.sourceforge.net/)
+ * mount point is moved from /tmp/AUFS/<dir> to "${rootmnt}"/AUFS/<dir>
+
+## Dynamic ld.so.cache
+
+If you include in overlays some libraries, their location is not written to /etc/ld.so.cache in base system. To solve this problem:
+ * /etc/ld.so.cache is symbolic link to  /etc/ld.so/ld.so.cache
+ * on boot this file is copied to tmpfs, mounted to /etc/ld.so
+ * service `/etc/init.d/update-ld.so.cache` calls `ldconfig -C /etc/ld.so`, so file is updated libraries included in overlays
