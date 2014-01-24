@@ -27,14 +27,14 @@ subnet 192.168.10.0 netmask 255.255.255.0 {
 1. (Optionaly) Configure NFS home for some host
  1. Create home directory:
 
-    ```
+    ```bash
     mkdir -p /tftpboot/thinclient/home/01-AA-BB-CC-DD-EE-FF
     tar -C /tftpboot/thinclient/home/01-AA-BB-CC-DD-EE-FF /tftpboot/thinclient/home.tar.gz
     ```
 
  1. Create config:
 
-    ```
+    ```bash
     cp /tftpboot/thinclient/pxelinux.cfg/default /tftpboot/thinclient/pxelinux.cfg/01-AA-BB-CC-DD-EE-FF
     sed -i 's|initrd=initrd.img|initrd=initrd.img homeproto=nfs|' /tftpboot/thinclient/pxelinux.cfg/01-AA-BB-CC-DD-EE-FF
     ```
