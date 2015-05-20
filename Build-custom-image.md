@@ -6,9 +6,12 @@ apt-get install squashfs-tools bzip2 cpio aufs-tools debootstrap
 ````
 # Creating initial directory setup
 
-* Create root filesystem image with [debootstrap](https://wiki.debian.org/Debootstrap) in src/rootfs.<variant>
+* Create root filesystem image with [debootstrap](https://wiki.debian.org/Debootstrap) in src/rootfs.{variant}
+```
+debootstrap  --variant=minbase trusty ./rootfs
+```
 * Install linux-image-* and initramfs-tools packages on it
-* Move this catalogs to rootfs.<variant>_exclude:
+* Move this catalogs to rootfs.{variant}_exclude:
  * /boot
  * /src
  * /tmp
@@ -19,12 +22,12 @@ apt-get install squashfs-tools bzip2 cpio aufs-tools debootstrap
 # Files
 
 * src - sources
- * rootfs.<branch> - root filesystem image
- * rootfs.<branch>_exclude - files from roottfs, not included in build (/boot, /src, /usr/share/{man,doc}, ...)
+ * rootfs.{branch} - root filesystem image
+ * rootfs.{branch}_exclude - files from roottfs, not included in build (/boot, /src, /usr/share/{man,doc}, ...)
  * home - home directory image
- * overlays/<overlay_name> - overlay archive. At least one overlay should exist.
+ * overlays/{overlay_name} - overlay archive. At least one overlay should exist.
 * build
- * rootfs.<branch>.squashrf - root filesystem image
+ * rootfs.{branch}.squashrf - root filesystem image
  * vmlinuz - linux kernel
  * initrd.img - intial ram disk
  * pxelinux.0 - pxelinux boot image
@@ -33,17 +36,17 @@ apt-get install squashfs-tools bzip2 cpio aufs-tools debootstrap
 
 # Scripts
 
-* chroot.sh <branch> - prepares chroot environment for work and launches shell in it. Excluded directories from rootfs.<branch>_exclude are mounted to rootfs.<branch>. You may work with both console and graphical applications. After exit from shell everything is unmounted.
+* chroot.sh {branch} - prepares chroot environment for work and launches shell in it. Excluded directories from rootfs.{branch}_exclude are mounted to rootfs.<branch>. You may work with both console and graphical applications. After exit from shell everything is unmounted.
 * build-home.sh - create build/home.tar.gz from src/home 
-* build-rootfs.sh <branch> - cteate build/roosfs.<branch>.squashfs from src/roosfs.<branch>
+* build-rootfs.sh {branch} - cteate build/roosfs.{branch}.squashfs from src/roosfs.<branch>
 * build-initrd.sh - create build/initrd.img from src/initrd
 * build-overlays.sh - create build/overlays/<dir>.tar.gz from all src/overlays/<dir>
 * create-initrd.sh - create build/initrd.img from src/initramfs-tools
 * extract-home.sh - extracts build/home.tar.gz to src/home
-* extract-rootfs.sh - extracts build/roosfs.<branch>.squashfs to src/rootfs.<branch>
+* extract-rootfs.sh - extracts build/roosfs.{branch}.squashfs to src/rootfs.<branch>
 * extract-initrd.sh - extracts build/initrd.img to src/initrd
-* extract-overlays.sh - extracrs all build/overlays/<dir>.tar.gz to src/overlays/<dir>
-* release.sh <name> - copies all files from build to release/<name>
+* extract-overlays.sh - extracrs all build/overlays/{dir}.tar.gz to src/overlays/<dir>
+* release.sh {name} - copies all files from build to release/{name}
 
 # Kernel
 
@@ -69,10 +72,10 @@ You can create it from chroot with  command `update-initramfs -u`. Then you shou
 ## Workflow
 
 All files are downloades to /tmp in RAM. Then tmpfs is mountes to /AUFS. For each file:
- * catalogs in "${rootmnt}"/AUFS/<dir> and /tmp/AUFS/<dir> are created
- * it's mounted(for images) or unpacked(for archives) in /tmp/AUFS/<dir>
+ * catalogs in "${rootmnt}"/AUFS/{dir} and /tmp/AUFS/{dir} are created
+ * it's mounted(for images) or unpacked(for archives) in /tmp/AUFS/{dir}
  * it's added as overlay to rootfs with [AUFS](http://aufs.sourceforge.net/)
- * mount point is moved from /tmp/AUFS/<dir> to "${rootmnt}"/AUFS/<dir>
+ * mount point is moved from /tmp/AUFS/<dir> to "${rootmnt}"/AUFS/{dir}
 
 ## Dynamic ld.so.cache
 
