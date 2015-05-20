@@ -2,7 +2,7 @@
 
 Create virtual machine with same version of Ubuntu or Debian, that you plan to use in thinclient. Install necessary packages:
 ```bash
-apt-get install squashfs-tools bzip2 cpio aufs-tools debootstrap
+apt-get install squashfs-tools bzip2 cpio aufs-tools debootstrap x11-xserver-utils
 ````
 # Creating initial directory setup
 
