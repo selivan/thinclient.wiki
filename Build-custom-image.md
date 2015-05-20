@@ -18,6 +18,7 @@ debootstrap  --variant=minbase trusty ./rootfs.{branch}
  * /usr/share/{doc,man}
  * /usr/src
  * /var/cache/apt
+ * /var/lib/apt
 
 # Files
 
