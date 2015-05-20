@@ -11,7 +11,7 @@ apt-get install squashfs-tools bzip2 cpio aufs-tools debootstrap
 debootstrap  --variant=minbase trusty ./rootfs.{branch}
 ```
 * Install linux-image-* and initramfs-tools packages on it
-* Move this catalogs to rootfs.{variant}_exclude:
+* Move content of this catalogs to rootfs.{variant}_exclude, and keep them empty
  * /boot
  * /src
  * /tmp
