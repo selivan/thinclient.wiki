@@ -27,7 +27,7 @@ debootstrap  --variant=minbase trusty ./rootfs.{branch}
  * rootfs.{branch}_exclude - files from roottfs, not included in build (/boot, /src, /usr/share/{man,doc}, ...)
  * home - home directory image
  * overlays/{overlay_name} - overlay archive. At least one overlay should exist.
-* build
+* build - results
  * rootfs.{branch}.squashrf - root filesystem image
  * vmlinuz - linux kernel
  * initrd.img - intial ram disk
