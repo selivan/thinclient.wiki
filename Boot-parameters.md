@@ -1,6 +1,6 @@
-# Boot parameters
+# pxelinux.cfg
 
-Default config:
+/pxelinux.cfg/default:
 ```
 default thinclient
 prompt 0
