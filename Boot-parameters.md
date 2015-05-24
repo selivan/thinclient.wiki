@@ -18,7 +18,7 @@ Avaliable parameters:
 * homeurl=… - case homeproto of:
  * homeproto=tftp homeurl=/path/home.tar.gz
  * homeproto=hfs homeurl=[server:]/path/to/homedir
-* overlayproto=[[tftp|http]] - overlays download protocol
+* overlayproto=[tftp|http] - overlays download protocol
 * ovarlays=/path/layer1.gz,/path/layer2.gz
 
 # Presistent home directory via NFS
