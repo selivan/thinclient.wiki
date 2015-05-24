@@ -10,7 +10,7 @@ apt-get install isc-dhcp-server tftpd-hpa syslinux-common
 1. mkdir -p /tftpboot/thinclient
 1. Copy all build files to /tftpboot/thinclient
 1. `ln -s /usr/lib/syslinux/pxelinux.0 /tftpboot/thinclient/pxelinux.0`
-1. Create /tftpboot/thinclient/pxelinux.cfg/default
+1. Create /tftpboot/thinclient/pxelinux.cfg/default (see [[Boot parameters]])
 1. Configure DHCP Server:
 ```
 subnet 192.168.10.0 netmask 255.255.255.0 {
