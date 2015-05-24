@@ -16,8 +16,10 @@ Avaliable parameters:
 * rooturl=[server:]/path/rootfs.squashfs - path to root FS image file. Server is detected automaticaly, if not specified.
 * homeproto=[tftp|http|nfs] - home directory image download protocol. Defaults to tftp.
 * homeurl=… - case homeproto of:
- * homeproto=tftp homeurl=[server:]/path/home.tar.gz
+ * homeproto=tftp homeurl=/path/home.tar.gz
  * homeproto=hfs homeurl=[server:]/path/to/homedir
+* overlayproto=[[tftp|http]] - overlays download protocol
+* ovarlays=/path/layer1.gz,/path/layer2.gz
 
 # Presistent home directory via NFS
 
