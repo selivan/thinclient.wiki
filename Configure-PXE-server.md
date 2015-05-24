@@ -2,7 +2,7 @@
 ```
 apt-get install isc-dhcp-server tftpd-hpa syslinux-common
 ```
-* Thin clients get IPs from network 192.168.10.0/24, DHCP server, gateway and TFTP Server is 192.168.10.254
+* Thin clients get IPs from network 192.168.10.0/24, DHCP server, TFTP server and gateway is 192.168.10.254
 * TFTP Server catalog is /tftpboot
 * NFS Server is configured
 
