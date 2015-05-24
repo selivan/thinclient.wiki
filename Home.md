@@ -14,6 +14,8 @@ Notice, this is build kit, not ready-to-use solution.
 
 [[Build custom image]]
 
+[[Programs]]
+
 [[Boot-process]]
 
 [[Configure PXE server]]
