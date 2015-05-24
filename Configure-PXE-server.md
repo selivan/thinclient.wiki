@@ -7,7 +7,7 @@ apt-get install isc-dhcp-server tftpd-hpa syslinux-common
 * NFS Server is configured
 
 # Deploy
-1. mkdir -p /tftpboot/thinclient
+1. `mkdir -p /tftpboot/thinclient`
 1. Copy all build files to /tftpboot/thinclient
 1. `ln -s /usr/lib/syslinux/pxelinux.0 /tftpboot/thinclient/pxelinux.0`
 1. Create /tftpboot/thinclient/pxelinux.cfg/default (see [[Boot parameters]])
