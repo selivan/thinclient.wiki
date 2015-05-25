@@ -37,17 +37,17 @@ debootstrap  --variant=minbase trusty ./rootfs.{branch}
 
 # Scripts
 
-* chroot.sh {branch} - prepares chroot environment for work and launches shell in it. Excluded directories from rootfs.{branch}_exclude are mounted to rootfs.<branch>. You may work with both console and graphical applications. After exit from shell everything is unmounted.
-* build-home.sh - create build/home.tar.gz from src/home 
-* build-rootfs.sh {branch} - cteate build/roosfs.{branch}.squashfs from src/roosfs.<branch>
-* build-initrd.sh - create build/initrd.img from src/initrd
-* build-overlays.sh - create build/overlays/<dir>.tar.gz from all src/overlays/<dir>
-* create-initrd.sh - create build/initrd.img from src/initramfs-tools
-* extract-home.sh - extracts build/home.tar.gz to src/home
-* extract-rootfs.sh - extracts build/roosfs.{branch}.squashfs to src/rootfs.<branch>
-* extract-initrd.sh - extracts build/initrd.img to src/initrd
-* extract-overlays.sh - extracrs all build/overlays/{dir}.tar.gz to src/overlays/<dir>
-* release.sh {name} - copies all files from build to release/{name}
+* `chroot.sh` {branch} - prepares chroot environment for work and launches shell in it. Excluded directories from rootfs.{branch}_exclude are mounted to rootfs.<branch>. You may work with both console and graphical applications. After exit from shell everything is unmounted.
+* `build-home.sh` - create build/home.tar.gz from src/home 
+* `build-rootfs.sh` {branch} - cteate build/roosfs.{branch}.squashfs from src/roosfs.<branch>
+* `build-initrd.sh` - create build/initrd.img from src/initrd. Notice, that before first run you should build initrd inside chroot, copy it to build/initrd.img and extract with extract-initrd.sh
+* `build-overlays.sh` - create build/overlays/<dir>.tar.gz from all src/overlays/<dir>
+* ~~create-initrd.sh - create build/initrd.img from src/initramfs-tools~~
+* `extract-home.sh` - extracts build/home.tar.gz to src/home
+* `extract-rootfs.sh` - extracts build/roosfs.{branch}.squashfs to src/rootfs.<branch>
+* `extract-initrd.sh` - extracts build/initrd.img to src/initrd
+* `extract-overlays.sh` - extracrs all build/overlays/{dir}.tar.gz to src/overlays/<dir>
+* `release.sh` {name} - copies all files from build to release/{name}
 
 # Kernel
 
