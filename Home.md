@@ -14,7 +14,7 @@ Notice, this is build kit, not ready-to-use solution.
 
 [[Build custom image]]
 
-[[Programs]]
+[[Thin client OS]]
 
 [[Boot-process]]
 
