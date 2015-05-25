@@ -9,13 +9,15 @@ Useful programs to install on thin client:
 * x11vnc - share user session with support, may be used with dropbear to share it securely
 
 ## running X server without login manager
-`/etc/X11/Xwrapper.config`:
+/etc/X11/Xwrapper.config:
 ```
 allowed_users=anybody
 ```
-`/etc/rc.local`:
+/etc/rc.local:
 ```
-su user -l -c startx
+/bin/sh
+su user -l -c startx &
+exit 0
 ```
 
 ## IP and MAC on wallpaper
