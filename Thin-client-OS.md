@@ -1,3 +1,5 @@
+You can build your clients OS as you wish. Here are my recommendations:
+## Useful programs
 Useful programs to install on thin client:
 * xserver-xorg-core
 * lxde-core - minimal desktop envioronment
@@ -6,6 +8,17 @@ Useful programs to install on thin client:
 * dropbear - enable ssh access to thinclient
 * x11vnc - share user session with support, may be used with dropbear to share it securely
 
+## running X server without login manager
+`/etc/X11/Xwrapper.config`:
+```
+allowed_users=anybody
+```
+`/etc/rc.local`:
+```
+su user -l -c startx
+```
+
+## IP and MAC on wallpaper
 Script to include IP and MAC address info into wallpaper with imagemagick:
 ```
 #!/bin/sh
