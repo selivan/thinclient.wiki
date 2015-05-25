@@ -16,5 +16,5 @@ iface=eth0
 ip="IP: $(ip a s $iface | grep 'inet ' | tr -s ' ' | cut -d' ' -f3)"
 mac="MAC: $(ip a s $iface | grep 'ether' | tr -s ' ' | cut -d' ' -f3 | tr 'a-z' 'A-Z')"
 
-convert -size 640x480 xc:black -pointsize 25 -fill green -gravity Center -annotate 0 "${ip}\n\n${mac}" /home/user/wallpaper.jpg
+convert -size 640x480 xc:black -fill green -gravity Center -pointsize 25 -font DejaVu-Sans-Mono-Book -annotate 0 "${ip}\n\n${mac}" /home/user/wallpaper.jpg
 ```
