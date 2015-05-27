@@ -77,10 +77,3 @@ All files are downloades to /tmp in RAM. Then tmpfs is mountes to /AUFS. For eac
  * it's mounted(for images) or unpacked(for archives) in /tmp/AUFS/{dir}
  * it's added as overlay to rootfs with [AUFS](http://aufs.sourceforge.net/)
  * mount point is moved from /tmp/AUFS/<dir> to "${rootmnt}"/AUFS/{dir}
-
-## Dynamic ld.so.cache
-
-If you include in overlays some libraries, their location is not written to /etc/ld.so.cache in base system. To solve this problem:
- * /etc/ld.so.cache is symbolic link to  /etc/ld.so/ld.so.cache
- * on boot this file is copied to tmpfs, mounted to /etc/ld.so
- * service `/etc/init.d/update-ld.so.cache` calls `ldconfig -C /etc/ld.so`, so file is updated libraries included in overlays. Don't forget to enable this service with `update-rc.d`
