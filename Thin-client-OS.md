@@ -1,4 +1,4 @@
-You can build your clients OS as you wish. Here are some useful things for it:
+You can build your clients OS as you wish. Here are some useful tips:
 ## Useful programs
 Useful programs to install on thin client:
 * xserver-xorg-core
