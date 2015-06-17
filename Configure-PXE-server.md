@@ -2,10 +2,10 @@
 ```
 apt-get install isc-dhcp-server tftpd-hpa syslinux-common
 ```
-* optionaly - install any web server: big rootfs images can be transferred faster with http
-* Thin clients get IPs from network 192.168.10.0/24, DHCP server, TFTP server and gateway is 192.168.10.254
+* Clients get IPs from network 192.168.10.0/24, DHCP server, TFTP server and gateway is 192.168.10.254
 * TFTP Server catalog is /tftpboot
-* NFS Server is configured
+* (optionally) Install any web server: big rootfs images can be transferred faster with http
+* (optionally) NFS Server is configured
 
 # Deploy
 1. `mkdir -p /tftpboot/thinclient`
