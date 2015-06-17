@@ -8,7 +8,7 @@ Useful programs to install on thin client:
 * dropbear - enable ssh access to thinclient
 * x11vnc - share user session with support, may be used with dropbear to share it securely
 
-## running X server without login manager
+## Running X server without login manager
 /etc/X11/Xwrapper.config:
 ```
 allowed_users=anybody
