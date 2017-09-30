@@ -10,8 +10,8 @@ apt-get install isc-dhcp-server tftpd-hpa syslinux-common pxelinux
 # Deploy
 1. `mkdir -p /tftpboot/thinclient`
 1. Copy all build files to /tftpboot/thinclient
-1. `ln -s /usr/lib/PXELINUX/pxelinux.0 /tftpboot/thinclient/pxelinux.0`
-1. `ln -s /usr/lib/syslinux/modules/bios/ldlinux.c32 /tftpboot/thinclient/ldlinux.c32`
+1. `cp /usr/lib/PXELINUX/pxelinux.0 /tftpboot/thinclient/`
+1. `cp /usr/lib/syslinux/modules/bios/ldlinux.c32 /tftpboot/thinclient/`
 1. Create /tftpboot/thinclient/pxelinux.cfg/default (see [[Boot parameters]])
 1. Configure TFTP server. `/etc/default/tftpd-hpa`:
 ```
