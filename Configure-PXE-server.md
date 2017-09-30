@@ -1,18 +1,26 @@
 # Prepare
 ```
-apt-get install isc-dhcp-server tftpd-hpa syslinux-common
+apt-get install isc-dhcp-server tftpd-hpa syslinux-common pxelinux
 ```
 * Clients get IPs from network 192.168.10.0/24, DHCP server, TFTP server and gateway is 192.168.10.254
 * TFTP Server catalog is /tftpboot
-* (optionally) Install any web server: big rootfs images can be transferred faster with http
+* (optionally) Install any web server: big rootfs images are better transferred with http
 * (optionally) NFS Server is configured
 
 # Deploy
 1. `mkdir -p /tftpboot/thinclient`
 1. Copy all build files to /tftpboot/thinclient
-1. `ln -s /usr/lib/syslinux/pxelinux.0 /tftpboot/thinclient/pxelinux.0`
+1. `ln -s /usr/lib/PXELINUX/pxelinux.0 /tftpboot/thinclient/pxelinux.0`
+1. `ln -s /usr/lib/syslinux/modules/bios/ldlinux.c32 /tftpboot/thinclient/ldlinux.c32`
 1. Create /tftpboot/thinclient/pxelinux.cfg/default (see [[Boot parameters]])
-1. Configure DHCP Server:
+1. Configure TFTP server. `/etc/default/tftpd-hpa`:
+```
+TFTP_USERNAME="tftp"
+TFTP_DIRECTORY="/tftpboot/thinclient"
+TFTP_ADDRESS="[::]:69"
+TFTP_OPTIONS="--secure"
+```
+1. Configure DHCP server. `/etc/dhcp/dhcpd.conf`:
 ```
 subnet 192.168.10.0 netmask 255.255.255.0 {
 
