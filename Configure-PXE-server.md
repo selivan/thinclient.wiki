@@ -18,7 +18,7 @@ apt-get install isc-dhcp-server tftpd-hpa syslinux-common pxelinux
 TFTP_USERNAME="tftp"
 TFTP_DIRECTORY="/tftpboot/thinclient"
 TFTP_ADDRESS="[::]:69"
-TFTP_OPTIONS="--secure"
+TFTP_OPTIONS="--secure --permissive"
 ```
 1. Configure DHCP server. `/etc/dhcp/dhcpd.conf`:
 ```
